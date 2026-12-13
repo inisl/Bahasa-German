@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar Bahasa Jerman</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --text: #0f172a;
+      --heading: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --accent: #eab308;
+      --badge-bg: #e0e7ff;
+      --badge-text: #1d4ed8;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --header-bg: linear-gradient(135deg, #060a14 0%, #0f172a 100%);
+      --text: #f1f5f9;
+      --heading: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263244;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #eab308;
+      --badge-bg: #1e3a8a;
+      --badge-text: #93c5fd;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    .app-header {
+      background: var(--header-bg);
+      color: #ffffff;
+      padding: 20px 0;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .flag-icon {
+      width: 42px;
+      height: 28px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .flag-icon span { flex: 1; display: block; }
+
+    .brand h1 { font-size: 1.4rem; color: #ffffff; line-height: 1.2; }
+    .subtitle { font-size: 0.86rem; color: #cbd5e1; }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .control-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #f8fafc;
+    }
+
+    .pill-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: 0.15s;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hero {
+      padding: 40px 0 24px;
+    }
+
+    .hero h2 {
+      font-size: 1.75rem;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+      padding-bottom: 48px;
+    }
+
+    .course-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .course-card h3 {
+      font-size: 1.2rem;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+
+    .course-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .progress-bar-wrap {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #16a34a;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-open:hover {
+      background: var(--primary-hover);
+    }
+
+    .app-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="flag-icon" aria-hidden="true">
+          <span style="background:#000000;"></span>
+          <span style="background:#dd0000;"></span>
+          <span style="background:#ffce00;"></span>
+        </div>
+        <div>
+          <h1 id="portal-title">Portal Belajar Bahasa Jerman</h1>
+          <p class="subtitle" id="portal-subtitle">Materi Interaktif Level Pemula (Goethe-Zertifikat A1)</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="control-pill-group">
+          <span id="theme-label">Tema:</span>
+          <button type="button" class="pill-btn theme-btn active" data-theme="light" id="theme-light-btn">☀️ Terang</button>
+          <button type="button" class="pill-btn theme-btn" data-theme="dark" id="theme-dark-btn">🌙 Gelap</button>
+        </div>
+        <div class="control-pill-group">
+          <span id="lang-label">Bahasa:</span>
+          <button type="button" class="pill-btn lang-btn active" data-lang="id">🇮🇩 ID</button>
+          <button type="button" class="pill-btn lang-btn" data-lang="en">🇬🇧 EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2 id="hero-title">Selamat Datang! Pilih Modul Belajar</h2>
+      <p id="hero-desc">Mulai perjalanan belajar bahasa Jerman Anda dari dasar pelafalan, angka, sapaan, hingga kosakata inti A1 lengkap dengan audio otomatis.</p>
+    </section>
+
+    <section class="course-grid">
+      <article class="course-card">
+        <div>
+          <span class="badge" id="mod1-badge">Modul 1 • Level A1 (Dasar)</span>
+          <h3 id="mod1-title">Abjad &amp; Pelafalan Bahasa Jerman (Alphabet &amp; Pronunciation)</h3>
+          <p id="mod1-desc">
+            Pelajari 30 huruf Jerman (termasuk Umlaut Ä, Ö, Ü &amp; ß), aturan bunyi diftong, angka &amp; waktu, sapaan perkenalan, serta kosakata inti A1.
+          </p>
+          <div class="progress-bar-wrap">
+            <div style="display:flex; justify-content:space-between;">
+              <span id="mod1-prog-label">Progres Belajar:</span>
+              <strong id="mod1-prog-text">0/4 Tahap</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="mod1-prog-fill"></div>
+            </div>
+          </div>
+        </div>
+        <a href="index_2.html" class="btn-open" id="mod1-btn">Mulai Belajar →</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container" id="footer-text">
+      Portal Pembelajaran Bahasa Jerman • Start Deutsch 1
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "deutsch_a1_single_index_v3";
+      let state = { completedStages: [], lang: "id", theme: "light" };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          state.completedStages = Array.isArray(saved.completedStages) ? saved.completedStages : [];
+          state.lang = saved.lang === "en" ? "en" : "id";
+          state.theme = saved.theme === "dark" ? "dark" : "light";
+        }
+      } catch (e) {}
+
+      const COPY = {
+        id: {
+          title: "Portal Belajar Bahasa Jerman",
+          subtitle: "Materi Interaktif Level Pemula (Goethe-Zertifikat A1)",
+          theme: "Tema:",
+          light: "☀️ Terang",
+          dark: "🌙 Gelap",
+          lang: "Bahasa:",
+          heroTitle: "Selamat Datang! Pilih Modul Belajar",
+          heroDesc: "Mulai perjalanan belajar bahasa Jerman Anda dari dasar pelafalan, angka, sapaan, hingga kosakata inti A1 lengkap dengan audio otomatis.",
+          mod1Badge: "Modul 1 • Level A1 (Dasar)",
+          mod1Title: "Abjad & Pelafalan Bahasa Jerman (Alphabet & Pronunciation)",
+          mod1Desc: "Pelajari 30 huruf Jerman (termasuk Umlaut Ä, Ö, Ü & ß), aturan bunyi diftong, angka & waktu, sapaan perkenalan, serta kosakata inti A1.",
+          progLabel: "Progres Belajar:",
+          progUnit: "Tahap",
+          btnStart: "Mulai Belajar →",
+          btnContinue: "Lanjutkan Belajar →"
+        },
+        en: {
+          title: "German Learning Portal",
+          subtitle: "Interactive Beginner Curriculum (Goethe-Zertifikat A1)",
+          theme: "Theme:",
+          light: "☀️ Light",
+          dark: "🌙 Dark",
+          lang: "Language:",
+          heroTitle: "Welcome! Choose a Learning Module",
+          heroDesc: "Start your German learning journey from alphabet & pronunciation, numbers, greetings, to core A1 vocabulary with automatic audio.",
+          mod1Badge: "Module 1 • Level A1 (Beginner)",
+          mod1Title: "German Alphabet & Pronunciation",
+          mod1Desc: "Master all 30 German letters (including Umlauts Ä, Ö, Ü & ß), diphthong rules, numbers & time, greetings, and core A1 vocabulary.",
+          progLabel: "Learning Progress:",
+          progUnit: "Stages",
+          btnStart: "Start Learning →",
+          btnContinue: "Continue Learning →"
+        }
+      };
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function render() {
+        const ui = COPY[state.lang];
+        document.documentElement.setAttribute("data-theme", state.theme);
+        document.documentElement.lang = state.lang;
+        document.title = ui.title;
+
+        document.getElementById("portal-title").textContent = ui.title;
+        document.getElementById("portal-subtitle").textContent = ui.subtitle;
+        document.getElementById("theme-label").textContent = ui.theme;
+        document.getElementById("theme-light-btn").textContent = ui.light;
+        document.getElementById("theme-dark-btn").textContent = ui.dark;
+        document.getElementById("lang-label").textContent = ui.lang;
+        document.getElementById("hero-title").textContent = ui.heroTitle;
+        document.getElementById("hero-desc").textContent = ui.heroDesc;
+        document.getElementById("mod1-badge").textContent = ui.mod1Badge;
+        document.getElementById("mod1-title").textContent = ui.mod1Title;
+        document.getElementById("mod1-desc").textContent = ui.mod1Desc;
+        document.getElementById("mod1-prog-label").textContent = ui.progLabel;
+
+        const doneCount = state.completedStages.length;
+        document.getElementById("mod1-prog-text").textContent = `${doneCount}/4 ${ui.progUnit}`;
+        document.getElementById("mod1-prog-fill").style.width = `${(doneCount / 4) * 100}%`;
+        document.getElementById("mod1-btn").textContent = doneCount > 0 ? ui.btnContinue : ui.btnStart;
+
+        document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === state.theme));
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
+      }
+
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.theme = btn.dataset.theme;
+          save();
+          render();
+        });
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.lang = btn.dataset.lang;
+          save();
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
