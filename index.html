@@ -255,7 +255,7 @@
         </div>
         <div>
           <h1 id="portal-title">Portal Belajar Bahasa Jerman</h1>
-          <p class="subtitle" id="portal-subtitle">Materi Interaktif Level Pemula (Goethe-Zertifikat A1)</p>
+          <p class="subtitle" id="portal-subtitle">Materi Interaktif Level Pemula (A1)</p>
         </div>
       </div>
 
@@ -277,21 +277,21 @@
   <main class="container">
     <section class="hero">
       <h2 id="hero-title">Selamat Datang! Pilih Modul Belajar</h2>
-      <p id="hero-desc">Mulai perjalanan belajar bahasa Jerman Anda dari dasar pelafalan, angka, sapaan, hingga kosakata inti A1 lengkap dengan audio otomatis.</p>
+      <p id="hero-desc">Mulai perjalanan belajar bahasa Jerman Anda dari alfabet, angka, sapaan, dan kosakata A1 hingga tata bahasa dasar, lengkap dengan audio otomatis.</p>
     </section>
 
     <section class="course-grid">
       <article class="course-card">
         <div>
           <span class="badge" id="mod1-badge">Modul 1 • Level A1 (Dasar)</span>
-          <h3 id="mod1-title">Abjad &amp; Pelafalan Bahasa Jerman (Alphabet &amp; Pronunciation)</h3>
+          <h3 id="mod1-title">Alfabet - Tata Bahasa</h3>
           <p id="mod1-desc">
-            Pelajari 30 huruf Jerman (termasuk Umlaut Ä, Ö, Ü &amp; ß), aturan bunyi diftong, angka &amp; waktu, sapaan perkenalan, serta kosakata inti A1.
+            Pelajari bahasa Jerman A1 secara bertahap dalam 5 tahap: 30 huruf (termasuk Umlaut Ä, Ö, Ü &amp; ß) dan aturan diftong, angka &amp; waktu, sapaan &amp; perkenalan, kosakata &amp; kalimat inti, hingga kata ganti milik (Possessivartikel), lengkap dengan audio.
           </p>
           <div class="progress-bar-wrap">
             <div style="display:flex; justify-content:space-between;">
               <span id="mod1-prog-label">Progres Belajar:</span>
-              <strong id="mod1-prog-text">0/4 Tahap</strong>
+              <strong id="mod1-prog-text">0/5 Tahap</strong>
             </div>
             <div class="progress-track">
               <div class="progress-fill" id="mod1-prog-fill"></div>
@@ -305,7 +305,7 @@
 
   <footer class="app-footer">
     <div class="container" id="footer-text">
-      Portal Pembelajaran Bahasa Jerman • Start Deutsch 1
+      Portal Pembelajaran Bahasa Jerman • Level A1
     </div>
   </footer>
 
@@ -326,16 +326,16 @@
       const COPY = {
         id: {
           title: "Portal Belajar Bahasa Jerman",
-          subtitle: "Materi Interaktif Level Pemula (Goethe-Zertifikat A1)",
+          subtitle: "Materi Interaktif Level Pemula (A1)",
           theme: "Tema:",
           light: "☀️ Terang",
           dark: "🌙 Gelap",
           lang: "Bahasa:",
           heroTitle: "Selamat Datang! Pilih Modul Belajar",
-          heroDesc: "Mulai perjalanan belajar bahasa Jerman Anda dari dasar pelafalan, angka, sapaan, hingga kosakata inti A1 lengkap dengan audio otomatis.",
+          heroDesc: "Mulai perjalanan belajar bahasa Jerman Anda dari alfabet, angka, sapaan, dan kosakata A1 hingga tata bahasa dasar, lengkap dengan audio otomatis.",
           mod1Badge: "Modul 1 • Level A1 (Dasar)",
-          mod1Title: "Abjad & Pelafalan Bahasa Jerman (Alphabet & Pronunciation)",
-          mod1Desc: "Pelajari 30 huruf Jerman (termasuk Umlaut Ä, Ö, Ü & ß), aturan bunyi diftong, angka & waktu, sapaan perkenalan, serta kosakata inti A1.",
+          mod1Title: "Alfabet - Tata Bahasa",
+          mod1Desc: "Pelajari bahasa Jerman A1 secara bertahap dalam 5 tahap: 30 huruf (termasuk Umlaut Ä, Ö, Ü & ß) dan aturan diftong, angka & waktu, sapaan & perkenalan, kosakata & kalimat inti, hingga kata ganti milik (Possessivartikel), lengkap dengan audio.",
           progLabel: "Progres Belajar:",
           progUnit: "Tahap",
           btnStart: "Mulai Belajar →",
@@ -343,16 +343,16 @@
         },
         en: {
           title: "German Learning Portal",
-          subtitle: "Interactive Beginner Curriculum (Goethe-Zertifikat A1)",
+          subtitle: "Interactive Beginner Curriculum (A1)",
           theme: "Theme:",
           light: "☀️ Light",
           dark: "🌙 Dark",
           lang: "Language:",
           heroTitle: "Welcome! Choose a Learning Module",
-          heroDesc: "Start your German learning journey from alphabet & pronunciation, numbers, greetings, to core A1 vocabulary with automatic audio.",
+          heroDesc: "Start your German learning journey from the alphabet, numbers, greetings and A1 vocabulary to basic grammar, with automatic audio.",
           mod1Badge: "Module 1 • Level A1 (Beginner)",
-          mod1Title: "German Alphabet & Pronunciation",
-          mod1Desc: "Master all 30 German letters (including Umlauts Ä, Ö, Ü & ß), diphthong rules, numbers & time, greetings, and core A1 vocabulary.",
+          mod1Title: "Alphabet - Grammar",
+          mod1Desc: "Learn A1 German in 5 step-by-step stages: all 30 letters (including Umlauts Ä, Ö, Ü & ß) and diphthong rules, numbers & time, greetings & introductions, core vocabulary & sentences, and possessive articles (Possessivartikel), all with audio.",
           progLabel: "Learning Progress:",
           progUnit: "Stages",
           btnStart: "Start Learning →",
@@ -384,8 +384,8 @@
         document.getElementById("mod1-prog-label").textContent = ui.progLabel;
 
         const doneCount = state.completedStages.length;
-        document.getElementById("mod1-prog-text").textContent = `${doneCount}/4 ${ui.progUnit}`;
-        document.getElementById("mod1-prog-fill").style.width = `${(doneCount / 4) * 100}%`;
+        document.getElementById("mod1-prog-text").textContent = `${doneCount}/5 ${ui.progUnit}`;
+        document.getElementById("mod1-prog-fill").style.width = `${(doneCount / 5) * 100}%`;
         document.getElementById("mod1-btn").textContent = doneCount > 0 ? ui.btnContinue : ui.btnStart;
 
         document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === state.theme));
