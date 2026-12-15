@@ -286,12 +286,12 @@
           <span class="badge" id="mod1-badge">Modul 1 • Level A1 (Dasar)</span>
           <h3 id="mod1-title">Alfabet - Tata Bahasa</h3>
           <p id="mod1-desc">
-            Pelajari bahasa Jerman A1 secara bertahap dalam 5 tahap: 30 huruf (termasuk Umlaut Ä, Ö, Ü &amp; ß) dan aturan diftong, angka &amp; waktu, sapaan &amp; perkenalan, kosakata &amp; kalimat inti, hingga kata ganti milik (Possessivartikel), lengkap dengan audio.
+            Pelajari bahasa Jerman A1 dalam 8 tahap: alfabet &amp; pelafalan, angka &amp; waktu, sapaan, kosakata &amp; kalimat, kata ganti &amp; kata kerja, kata ganti milik, artikel &amp; negasi, serta kata kerja modal &amp; terpisah, lengkap dengan audio.
           </p>
           <div class="progress-bar-wrap">
             <div style="display:flex; justify-content:space-between;">
               <span id="mod1-prog-label">Progres Belajar:</span>
-              <strong id="mod1-prog-text">0/5 Tahap</strong>
+              <strong id="mod1-prog-text">0/8 Tahap</strong>
             </div>
             <div class="progress-track">
               <div class="progress-fill" id="mod1-prog-fill"></div>
@@ -335,7 +335,7 @@
           heroDesc: "Mulai perjalanan belajar bahasa Jerman Anda dengan memilih level di bawah ini.",
           mod1Badge: "Modul 1 • Level A1 (Dasar)",
           mod1Title: "Alfabet - Tata Bahasa",
-          mod1Desc: "Pelajari bahasa Jerman A1 secara bertahap dalam 5 tahap: 30 huruf (termasuk Umlaut Ä, Ö, Ü & ß) dan aturan diftong, angka & waktu, sapaan & perkenalan, kosakata & kalimat inti, hingga kata ganti milik (Possessivartikel), lengkap dengan audio.",
+          mod1Desc: "Pelajari bahasa Jerman A1 dalam 8 tahap: alfabet & pelafalan, angka & waktu, sapaan, kosakata & kalimat, kata ganti & kata kerja, kata ganti milik, artikel & negasi, serta kata kerja modal & terpisah, lengkap dengan audio.",
           progLabel: "Progres Belajar:",
           progUnit: "Tahap",
           btnStart: "Mulai Belajar →",
@@ -352,7 +352,7 @@
           heroDesc: "Start your German learning journey by choosing a level below.",
           mod1Badge: "Module 1 • Level A1 (Beginner)",
           mod1Title: "Alphabet - Grammar",
-          mod1Desc: "Learn A1 German in 5 step-by-step stages: all 30 letters (including Umlauts Ä, Ö, Ü & ß) and diphthong rules, numbers & time, greetings & introductions, core vocabulary & sentences, and possessive articles (Possessivartikel), all with audio.",
+          mod1Desc: "Learn A1 German in 8 stages: alphabet & pronunciation, numbers & time, greetings, vocabulary & sentences, pronouns & verbs, possessive articles, articles & negation, and modal & separable verbs, all with audio.",
           progLabel: "Learning Progress:",
           progUnit: "Stages",
           btnStart: "Start Learning →",
@@ -384,8 +384,8 @@
         document.getElementById("mod1-prog-label").textContent = ui.progLabel;
 
         const doneCount = state.completedStages.length;
-        document.getElementById("mod1-prog-text").textContent = `${doneCount}/5 ${ui.progUnit}`;
-        document.getElementById("mod1-prog-fill").style.width = `${(doneCount / 5) * 100}%`;
+        document.getElementById("mod1-prog-text").textContent = `${doneCount}/8 ${ui.progUnit}`;
+        document.getElementById("mod1-prog-fill").style.width = `${(doneCount / 8) * 100}%`;
         document.getElementById("mod1-btn").textContent = doneCount > 0 ? ui.btnContinue : ui.btnStart;
 
         document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === state.theme));
